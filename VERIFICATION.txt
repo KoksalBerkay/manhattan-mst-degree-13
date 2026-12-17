@@ -1,0 +1,16 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib revision: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+4096 cube-orientation witnesses agree across 32 blocks
+Lean: Metric
+Lean: Octahedron
+'ManhattanMST.finite_cube_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManhattanMST.no_fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManhattanMST.strict_hadwiger_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean: Perturb
+Lean: TreeBridge
+Lean: MST
+Lean: Witness
+'ManhattanMST.generic_distances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManhattanMST.mst_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManhattanMST.manhattan_mst_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+All six Lean modules and final axiom audit passed.

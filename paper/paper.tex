@@ -1,0 +1,252 @@
+
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[final]{microtype}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!48!black,
+citecolor=blue!48!black,urlcolor=blue!55!black]{hyperref}
+\hypersetup{pdftitle={Degree thirteen in three-dimensional Manhattan minimum spanning trees},
+pdfauthor={K\"oksal Berkay Denkta\c{s}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\lone}{\ell_1}
+\newcommand{\norm}[1]{\lVert #1\rVert_1}
+\newcommand{\MST}{\operatorname{MST}}
+\newcommand{\hstr}{H_{\mathrm{str}}}
+\newcommand{\dmin}{\Delta_{\mathrm{best}}}
+\allowdisplaybreaks[1]
+\emergencystretch=1.6em
+\title[Manhattan MSTs of degree at most thirteen]
+{Degree thirteen in three-dimensional\\Manhattan minimum spanning trees}
+\author{K\"oksal Berkay Denkta\c{s}}
+\thanks{ORCID: \href{https://orcid.org/0009-0008-9261-1007}{0009-0008-9261-1007}.}
+\date{December 2026}
+\subjclass[2020]{52C17, 05C05, 90C27}
+\keywords{minimum spanning tree, Manhattan distance, strict Hadwiger number, octahedron, Lean}
+\begin{document}
+\begin{abstract}
+Every nonempty finite set of points in three-dimensional Manhattan space has
+a minimum spanning tree of maximum degree at most \(13\). An example of
+Robins and Salowe forces degree \(13\), so this answers their question
+whether the sharp bound is \(13\) or \(14\). The upper bound comes from a
+packing on the unit octahedron. Fourteen points at pairwise distance
+greater than \(1\) would occupy all eight central face triangles. Their
+coordinates assign weights to the vertices of a cube. I use Kotzig's theorem
+on perfect matchings to find a cycle on which the edge weights sum to
+more than the incident vertex weights allow.
+\end{abstract}
+\maketitle
+
+\section{The question}
+Given a nonempty finite set \(P\subset\R^3\), put the weight
+\(\norm{x-y}=|x_1-y_1|+|x_2-y_2|+|x_3-y_3|\)
+on every edge of the complete graph on \(P\).
+A minimum spanning tree (MST) connects all points without a cycle, at the smallest possible total length. Among the minimum spanning trees, consider the smallest maximum degree:
+\[
+\dmin(P)=\min_{T\in\MST(P)}\max_{v\in P}\deg_T(v).
+\]
+Robins and Salowe asked whether \(\sup_P\dmin(P)\) is \(13\) or \(14\) \cite{RS94,RS95}. They gave a degree-\(13\) example and an upper bound of \(14\), and proposed
+enumerating feasible regions to decide between them. The worst-case degree
+over \emph{all} minimum spanning trees is \(18\) \cite{RS95,Survey}.
+
+\begin{theorem}\label{t:mst}
+For every nonempty finite \(P\subset\R^3\), \(\dmin(P)\le13\). There is a set of fourteen points whose unique MST has degree \(13\) at one vertex.
+\end{theorem}
+
+The packing quantity behind Theorem~\ref{t:mst} is
+\[
+\hstr=\max\bigl\{|X|:X\subset\{x:\norm{x}=1\},\
+             \norm{x-y}>1\text{ for distinct }x,y\in X\bigr\}.
+\]
+This is the strict Hadwiger number of the octahedron. Martini and Swanepoel
+proved that the strict Hadwiger number equals the worst-case minimum
+MST degree in any finite-dimensional normed space \cite{MS06}.
+Section~\ref{s:transfer} gives an explicit tie-breaking argument for the
+Manhattan metric.
+
+\begin{theorem}\label{t:pack}
+The strict Hadwiger number of the unit octahedron is \(13\).
+\end{theorem}
+
+\section{The octahedron and its eight central triangles}\label{s:cover}
+For unit vectors \(x,y\), define their overlap as the sum of
+\(\min(|x_j|,|y_j|)\) over coordinates where their signs agree. Zero may have either sign because its contribution is zero. Coordinate by coordinate,
+\begin{equation}\label{e:overlap}
+\norm{x-y}=2-2\sum_{\text{signs agree at }j}\min(|x_j|,|y_j|).
+\end{equation}
+Use six closed caps, one for each signed coordinate, specified by \(|x_j|\ge1/2\) in that direction. Two points in the same cap have overlap at least \(1/2\). Use eight additional regions, one per sign pattern, in which all \(|x_j|\le1/2\). These are the central triangles of the octahedron's faces. In a single such region the maximum of the two magnitudes in each coordinate is at most \(1/2\). In each coordinate the minimum plus the maximum is the sum of the two
+magnitudes. Summing over the coordinates shows that the sum of the minima
+is at least \(2-3/2=1/2\). Thus all fourteen regions have diameter at most \(1\). Figure~\ref{f:regions} shows one face and the cube of sign patterns.
+
+
+\begin{figure}[tb]
+\centering
+\setlength{\unitlength}{0.72pt}
+\begin{picture}(256,126)%
+  {\color{black!80}%
+  \put(10,21){\line(1,0){100}}%
+  \qbezier(10,21)(35,71)(60,121)%
+  \qbezier(110,21)(85,71)(60,121)%
+  \put(150,24){\line(1,0){60}}%
+  \put(150,24){\line(0,1){60}}%
+  \put(150,84){\line(1,0){60}}%
+  \put(210,24){\line(0,1){60}}%
+  \put(168,42){\line(1,0){60}}%
+  \put(168,42){\line(0,1){60}}%
+  \put(168,102){\line(1,0){60}}%
+  \put(228,42){\line(0,1){60}}%
+  \put(150,24){\line(1,1){18}}%
+  \put(150,84){\line(1,1){18}}%
+  \put(210,24){\line(1,1){18}}%
+  \put(210,84){\line(1,1){18}}}%
+  {\color{blue!48!black}%
+  \put(35,71){\line(1,0){50}}%
+  \qbezier(35,71)(47.5,46)(60,21)%
+  \qbezier(85,71)(72.5,46)(60,21)%
+  \put(60,52){\makebox(0,0){\scriptsize center}}%
+  \linethickness{1.05pt}%
+  \put(150,24){\line(1,0){60}}%
+  \put(180,12){\makebox(0,0){\scriptsize edge \(uv\)}}%
+  \put(150,24){\circle*{4}}%
+  \put(210,24){\circle*{4}}}%
+  \put(60,8){\makebox(0,0){\scriptsize One octahedron face}}%
+  \put(190,118){\makebox(0,0){\scriptsize Sign cube}}%
+\end{picture}
+\caption{The central triangle joins the three edge midpoints of an octahedron
+face. Its face sign pattern gives a vertex of the cube on the right.
+Adjacent cube vertices differ in one coordinate sign.}
+\label{f:regions}
+\end{figure}
+
+If fourteen strictly separated points existed, assign each to any region containing it. Two points cannot be assigned to the same region, so every region gets one. In particular, each central triangle receives a point. Write \(x_v\) for that point, with \(v\in\{0,1\}^3\) the sign pattern, viewed as a vertex of a cube. At vertex \(v\) write
+\[
+b_{v,j}=1-2|x_{v,j}|\qquad (j=1,2,3).
+\]
+These three numbers are nonnegative and sum to \(1\). Consider a cube edge \(uv\) in direction \(i\); its endpoints' signs agree in the other two coordinates \(j,k\).
+In a shared coordinate, \(2\min(|x_{u,j}|,|x_{v,j}|)=
+1-\max(b_{u,j},b_{v,j})\). Substitution into \eqref{e:overlap} gives
+\begin{equation}\label{e:max}
+\norm{x_u-x_v}
+=\max(b_{u,j},b_{v,j})+\max(b_{u,k},b_{v,k}).
+\end{equation}
+Two weights from the same vertex sum to at most \(1\). Because
+\(\norm{x_u-x_v}>1\), the two maxima in \eqref{e:max} must be
+attained at different vertices. Label each endpoint by the coordinate
+of its chosen maximum. Each edge now has two distinct labels, neither
+equal to its direction, and the two selected weights sum to more than
+\(1\). To get a contradiction, it is enough to find a cycle on which
+each vertex contributes two different coordinates.
+
+\section{A cycle with distinct labels}
+\begin{lemma}\label{l:cycle}
+Label each endpoint of each cube edge by a coordinate in \(\{1,2,3\}\)
+different from the direction of that edge. Then there is a simple cycle
+whose two edge incidences at every vertex have different labels.
+\end{lemma}
+
+\begin{proof}
+No vertex can have all three incident labels equal: the edge in that label's direction forbids it. If two labels at a vertex are equal, mark the third edge at that vertex. If all three are different, mark any one. It suffices to find a simple cycle using the marked incidence at every vertex it visits.
+
+Split each cube vertex in two. Attach the marked edge to one copy and the two unmarked edges to the other. Join the two copies by a new edge. The new edges form a perfect matching \(M\). A cube path lifts to
+a walk in the split graph by crossing the matching edge when it must
+change copies, so the split graph is connected. Every cube edge belongs
+to a square, and lifting such a square puts that edge on a cycle of the
+split graph. For a matching edge at \(v\), lift a square containing
+the marked edge at \(v\). The square enters and leaves \(v\) by different
+copies and therefore uses the matching edge. Thus no edge is a bridge.
+
+Kotzig's theorem states that a connected graph with a unique perfect matching has a bridge in that matching \cite{N14}. Therefore the split graph has a second perfect matching. The symmetric difference of the two matchings contains a simple
+\(M\)-alternating cycle. It visits both copies of any vertex it reaches,
+consecutively along their matching edge. Contracting those edges gives
+a simple cycle in the cube. At each vertex it uses the marked incidence
+and one unmarked incidence, whose labels differ by construction.
+\end{proof}
+
+On the cycle from Lemma~\ref{l:cycle}, sum the two selected weights
+along each edge. A cycle of length \(r\) gives a sum greater than \(r\).
+The same sum groups into two distinct coordinates per vertex, and each
+pair totals at most \(1\). The sum is therefore at most \(r\). This contradiction proves the upper bound in Theorem~\ref{t:pack}. Larger strictly separated sets are impossible because they would contain a fourteen-point subset.
+
+\section{The sharp example}
+The thirteen unit vectors come from the integer example of Robins and Salowe \cite[Theorem~11]{RS95}. Scale the points below by \(1/100\).
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Axis points \((\pm)\) & \multicolumn{2}{l}{Other points}\\
+\midrule
+\((\pm100,0,0)\) & \((47,-4,49)\) & \((-6,-49,45)\)\\
+\((0,\pm100,0)\) & \((-49,8,43)\) & \((-4,47,-49)\)\\
+\((0,0,\pm100)\) & \((-49,-6,-45)\) & \((8,-49,-43)\)\\
+                 & \((49,49,2)\) &\\
+\bottomrule
+\end{tabular}
+\end{center}
+Their unscaled norms are \(100\) and the minimum of the \(78\) distances between distinct pairs is \(102\). The origin is therefore closer to each of them than any other such point is. With the origin included, the star has length \(13\) after scaling, while every tree using a leaf-to-leaf edge has thirteen edges each of weight at least \(1\), and at least one edge of greater weight. The star is the unique MST. This proves the lower bounds in both theorems.
+
+\section{From the packing bound to the tree bound}\label{s:transfer}
+It suffices to select an MST whose incident edges have strictly separated
+unit directions in a perturbed copy of the point set. To make the local
+edge exchanges strict, first perturb the edge lengths so that they are
+all distinct while preserving their original strict order.
+
+Index the input points as \(p_0,\dots,p_{n-1}\). Move point \(p_i\) by \(t2^i\) in the first coordinate. For sufficiently small \(t>0\), the sign of each originally nonzero first-coordinate difference stays fixed. Thus each edge length varies affinely with \(t\), its slope having absolute value \(2^j-2^i\) for edge \(ij\) with \(i<j\). These magnitudes are all different: \(2^j-2^i\) belongs to \([2^{j-1},2^j)\), so the magnitude determines \(j\) and then \(i\). The perturbation therefore makes every pair of distinct edges have different lengths for all sufficiently small positive \(t\), because a strict original order persists by continuity and a tie splits according to the two slopes. The original points are distinct, so they remain distinct for small \(t\).
+
+Among all connected spanning graphs, minimize the original total
+length, breaking ties by the perturbed total length. Deleting a cycle
+edge would strictly lower the original total, so the minimizer is an
+MST of the original point set. In this tree, let \(x,y\) be distinct neighbors of \(v\), and let \(d'\) denote perturbed distance. Then
+\[
+d'(x,y)>\max\{d'(v,x),d'(v,y)\}.
+\]
+Otherwise, since perturbed lengths are distinct, \(xy\) is shorter than one of the two incident edges. Replace that longer edge by \(xy\). The other edge incident to \(v\), together with \(xy\), reconnects
+the endpoints of the removed edge. The original total cannot increase, since strict orders were preserved; if the original total is unchanged, the perturbed total drops. In either case the chosen graph was not optimal.
+
+Translate \(v\) to the origin in the perturbed configuration and write the two incident vectors as \(a u\) and \(b w\), with \(u,w\) unit vectors and \(a\ge b>0\). The triangle inequality now gives
+\[
+a<\norm{a u-b w}\le a-b+b\norm{u-w}.
+\]
+Thus \(\norm{u-w}>1\). This holds for every pair of neighbors at each vertex. Theorem~\ref{t:pack} shows that the selected tree has at most thirteen neighbors at each vertex, proving Theorem~\ref{t:mst}.
+
+\section{Formal verification}
+The paper uses Kotzig's theorem for the cycle lemma. The Lean proof uses
+the complementary endpoint labels supplied by the geometry. For each of
+the \(2^{12}=4096\) assignments of those labels to cube edges, it checks
+that at least one of \(28\) listed cycles uses distinct coordinates
+at every vertex. It then sums the resulting real inequalities.
+
+\input{verification.tex}
+
+\section*{Disclosure}
+I used GPT 6.3 Astra to assist with the literature search, the cube
+argument, the Lean development, and manuscript editing.
+
+\begin{thebibliography}{9}
+\bibitem{RS94}
+G. Robins and J. S. Salowe,
+\href{https://www.cs.virginia.edu/~robins/papers/cg94_camera3_final.pdf}{On the maximum degree of minimum spanning trees},
+\emph{Proceedings of the Tenth Annual Symposium on Computational Geometry}, ACM, 1994, pp.~250--258.
+\bibitem{RS95}
+G. Robins and J. S. Salowe,
+\href{https://doi.org/10.1007/BF02570700}{Low-degree minimum spanning trees},
+\emph{Discrete Comput. Geom.} \textbf{14} (1995), 151--165.
+\bibitem{MS06}
+H. Martini and K. J. Swanepoel,
+\href{https://doi.org/10.1016/j.aml.2005.03.011}{Low-degree minimal spanning trees in normed spaces},
+\emph{Appl. Math. Lett.} \textbf{19} (2006), 122--125.
+\bibitem{N14}
+G. Nenashev,
+\href{https://arxiv.org/abs/1402.0949}{A short proof of Kotzig's theorem},
+arXiv:1402.0949, 2014.
+\bibitem{Survey}
+K. J. Swanepoel,
+\href{https://doi.org/10.1007/978-3-662-57413-3_17}{Combinatorial distance geometry in normed spaces},
+in \emph{New Trends in Intuitive Geometry},
+Bolyai Soc. Math. Stud. \textbf{27}, Springer, 2018, pp.~407--458.
+\end{thebibliography}
+\end{document}

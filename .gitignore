@@ -1,0 +1,13 @@
+.lake/
+.lean-check/
+*.olean
+*.ilean
+*.aux
+*.out
+*.log
+.DS_Store
+/AGENTS.md
+/REVIEW.md
+/LITERATURE.md
+/SOURCES.md
+__pycache__/
